@@ -58,7 +58,7 @@ Settings → Separation models downloads or removes each model's weights.
 ## Screenshots
 
 <p align="center">
-  <img src="assets/workspace.png" width="900" alt="The Warblekit Workspace at v0.4.0 with the demo Track after a Separation: the transport's Waveform strip and Section row sit above the Mixer card's four Stem rows at 0.0 dB, the Pitch &amp; Speed card is at 100%, and Outputs lists the Original, Vocals, and Instrumental.">
+  <img src="assets/workspace.png" width="900" alt="The Warblekit Workspace at v0.5.0 with the demo Track after a Separation: the transport's Waveform strip and Section row sit above the Mixer card's four Stem rows at 0.0 dB, the Pitch &amp; Speed card is at 100%, and Outputs lists the Original, Vocals, and Instrumental.">
 </p>
 <p align="center">
   <sub>The Workspace after a Separation: the Waveform strip fills the transport above its Section row, the Mixer card lists the four Stems at neutral gain, the Pitch &amp; Speed card sits at 100%, and the primary outputs come first.</sub>
@@ -68,7 +68,7 @@ Settings → Separation models downloads or removes each model's weights.
   <img src="assets/pitch.png" width="900" alt="The Pitch &amp; Speed card set to plus 3 semitones and 90% Speed, the +3 · 90% version selected in Outputs with the rendered Vocals and Instrumental listed at 0:22, and the transport's Waveform strip above.">
 </p>
 <p align="center">
-  <sub>A +3 semitone / 90% Speed Render, with the +3 · 90% version active; the Waveform strip shows that version's structure and Outputs marks it level-adjusted −2.9 dB. A/B needs a Render set at 100% Speed, so neither side is lit here.</sub>
+  <sub>A +3 semitone / 90% Speed Render, with the +3 · 90% version active; the Waveform strip shows that version's structure and Outputs lists the rendered Vocals and Instrumental at 0:22. A/B needs a Render set at 100% Speed, so neither side is lit here.</sub>
 </p>
 
 <p align="center">
@@ -180,10 +180,10 @@ Settings → Separation models downloads or removes each model's weights.
   Export writes so its loudest sample reaches −1 dBFS; true-peak metering, LUFS, and a
   limiter are absent, and MP3 can decode slightly above the target.
 - **Accessibility is part of the shell.** Controls expose names, roles, and states;
-  focus order follows the layout; dialogs trap focus; Job state changes are announced;
-  reduced motion is honoured; and shipped text clears WCAG AA contrast. Two follow-ups
-  remain tracked: Linux speech gaps with WebKitGTK 2.54.4 and Orca 51.2 (#226) and
-  focus retention across some re-renders and dialog closes (#225).
+  focus order follows the layout; dialogs trap focus and return it to their opener;
+  keyboard focus stays across re-renders and dialog closes; Job state changes are
+  announced, including Linux native speech announcements through the ATK bridge;
+  reduced motion is honoured; and shipped text clears WCAG AA contrast.
 - **On Linux, Preview needs the GStreamer stack.** Without it Warblekit still separates
   and exports, announces the degraded mode in the app, and never fails silently.
 
