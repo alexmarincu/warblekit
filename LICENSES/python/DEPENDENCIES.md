@@ -110,7 +110,7 @@ build/test-only and are listed for completeness.
 | `typing-inspection` | 0.4.5 | `MIT` | runtime | https://github.com/pydantic/typing-inspection | [`license-804b59b25f2c.txt`](../texts/license-804b59b25f2c.txt) |
 | `uvicorn` | 0.54.0 | `BSD-3-Clause` | runtime | https://github.com/Kludex/uvicorn | [`license.md-efe1acf3e62f.txt`](../texts/license.md-efe1acf3e62f.txt) |
 | `uvloop` | 0.23.0 | `MIT` | runtime (linux) | https://github.com/MagicStack/uvloop | [`MIT`](../common/MIT.txt) |
-| `warblekit` | 0.4.0 | `GPL-3.0-only` | runtime | https://github.com/alexmarincu/warblekit | [`GPL-3.0-only`](../common/GPL-3.0-only.txt) |
+| `warblekit` | 0.5.0 | `GPL-3.0-only` | runtime | https://github.com/alexmarincu/warblekit | [`GPL-3.0-only`](../common/GPL-3.0-only.txt) |
 | `watchfiles` | 1.3.0 | `MIT` | runtime | https://github.com/samuelcolvin/watchfiles | [`license-4fd78355b67c.txt`](../texts/license-4fd78355b67c.txt) |
 | `webencodings` | 0.6.1 | `BSD-3-Clause` | runtime | https://github.com/CourtBouillon/webencodings | [`license-e06ef33485e7.txt`](../texts/license-e06ef33485e7.txt) |
 | `websockets` | 17.4 | `BSD-3-Clause` | runtime | https://github.com/python-websockets/websockets | [`license-3d6a0c050d8b.txt`](../texts/license-3d6a0c050d8b.txt) |
