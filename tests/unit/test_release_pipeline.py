@@ -951,9 +951,13 @@ def test_release_notes_name_the_headline_capabilities() -> None:
         "**Separation model management:**",
         "**Accessibility:**",
         "**Windows packaging and export fixes:**",
-        "**Everything from 0.4.0 carries forward:**",
+        "**Separation model choice:**",
+        "### Carried forward from 0.4.0",
     ):
         assert headline in text
+    assert text.index("### Carried forward from 0.4.0") > text.index(
+        "**Docs and test reliability:**"
+    )
     assert "Standard" in text
     assert "Fine-tuned" in text
     assert "Six stems" in text
@@ -971,11 +975,11 @@ def test_release_notes_state_the_warblekit_clean_break() -> None:
     assert "fresh per-user data directories" in text
     assert "Warblekit-<version>-..." in text
     assert "historical StemForge releases" in text
-    assert f"Warblekit-{warblekit.__version__}-linux-x86_64.tar.gz" in text
-    assert f"Warblekit-{warblekit.__version__}-win64-setup.exe" in text
+    for suffix in ("linux-x86_64.tar.gz", "win64-setup.exe"):
+        assert f"Warblekit-{warblekit.__version__}-{suffix}" in text
 
 
-def test_release_notes_drop_the_v0_4_0_limitations() -> None:
+def test_release_notes_drop_superseded_limitations() -> None:
     text = release_notes.render(REPO_ROOT)
 
     assert "No loudness normalization, waveform display, or stem mixer." not in text
