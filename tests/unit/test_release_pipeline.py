@@ -935,6 +935,10 @@ def test_release_notes_name_the_headline_capabilities() -> None:
     text = release_notes.render(REPO_ROOT)
 
     for headline in (
+        "**Warblekit:**",
+        "**Keyboard focus and Linux speech:**",
+        "**Release hardening:**",
+        "**Docs and test reliability:**",
         "**Speed and one Render pair:**",
         "**Mixer:**",
         "**Waveform:**",
@@ -947,23 +951,45 @@ def test_release_notes_name_the_headline_capabilities() -> None:
         "**Separation model management:**",
         "**Accessibility:**",
         "**Windows packaging and export fixes:**",
-        "**Everything from 0.3.1 carries forward:**",
+        "**Separation model choice:**",
+        "### Carried forward from 0.4.0",
     ):
         assert headline in text
+    assert text.index("### Carried forward from 0.4.0") > text.index(
+        "**Docs and test reliability:**"
+    )
     assert "Standard" in text
     assert "Fine-tuned" in text
     assert "Six stems" in text
     assert "Loop is deferred" in text
 
 
-def test_release_notes_drop_the_pre_mixer_limitations() -> None:
+def test_release_notes_state_the_warblekit_clean_break() -> None:
+    text = " ".join(release_notes.render(REPO_ROOT).split())
+
+    assert f"# Warblekit {warblekit.__version__}" in text
+    assert "first release under the Warblekit name" in text
+    assert "clean break" in text
+    assert "no data migration" in text
+    assert "no legacy environment or CLI alias" in text
+    assert "fresh per-user data directories" in text
+    assert "Warblekit-<version>-..." in text
+    assert "historical StemForge releases" in text
+    for suffix in ("linux-x86_64.tar.gz", "win64-setup.exe"):
+        assert f"Warblekit-{warblekit.__version__}-{suffix}" in text
+
+
+def test_release_notes_drop_superseded_limitations() -> None:
     text = release_notes.render(REPO_ROOT)
 
     assert "No loudness normalization, waveform display, or stem mixer." not in text
     assert "Preview is MP3 192;" not in text
     assert "48 kHz sources are resampled to 44.1 kHz, including untouched exports" not in text
-    assert "2.54.4 and Orca 51.2 (#226)" in text
-    assert "whose branch-tip fix is automated-tested only" in text
+    assert "Two accessibility follow-ups remain open" not in text
+    assert "2.54.4 and Orca 51.2 (#226)" not in text
+    assert "whose branch-tip fix is automated-tested only" not in text
+    assert "files #225 and #226 for follow-up" not in text
+    assert "Everything from 0.3.1 carries forward" not in text
 
 
 def test_release_notes_name_every_pinned_model_download() -> None:

@@ -16,7 +16,7 @@ The app is not a marketing site. There is no hero, no gradient, no glass, no pla
 no oversized display type, and no light theme. The one image in the shell is the Badge, an amber
 disc with four ink bars; it appears in the rail and in About.
 
-![The Warblekit Workspace after a Separation at v0.4.0: the left rail lists the demo Track and the main pane shows the transport with its Waveform strip and Section row, the Mixer card with four Stem rows, the Pitch & Speed card at 100%, and Outputs listing the Original, Vocals, and Instrumental.](../../assets/workspace.png)
+![The Warblekit Workspace after a Separation at v0.5.0: the left rail lists the demo Track and the main pane shows the transport with its Waveform strip and Section row, the Mixer card with four Stem rows, the Pitch & Speed card at 100%, and Outputs listing the Original, Vocals, and Instrumental.](../../assets/workspace.png)
 
 *The Workspace after a Separation. The rail-and-detail shell keeps the Track list, the transport,
 and the Outputs card in one window; the Mixer card sits between the transport and the Pitch & Speed
